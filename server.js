@@ -44,7 +44,7 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, {
       'Content-Type': contentType,
       'Content-Length': stats.size,
-      'Cache-Control': ext === '.glb' ? 'public, max-age=3600' : 'no-cache',
+      'Cache-Control': 'no-cache',
     });
 
     fs.createReadStream(filePath).pipe(res);

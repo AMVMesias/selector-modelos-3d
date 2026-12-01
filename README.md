@@ -19,7 +19,7 @@ En Windows también puede iniciarse con doble clic en `iniciar-selector.bat`.
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **1. Personaje Base** | `man-character.glb` | Tripo 3D | 29.982 tris | 5 dedos completos | Modelo final ligero (pendiente de color PBR) |
 | **2. Escultura Detallada** | `4ee67c73-abd1-428f-8c76-1b6273f7b1fd.glb` | Tripo 3D | 182.606 tris | 5 dedos completos | Modelo final principal (pendiente de color PBR) |
-| **3. Modelo a Color PBR** | `sample_2026-11-26T094235.663.glb` | Microsoft TRELLIS.2 | 287.424 tris | 5 dedos completos (corregido) | Modelo PBR a color con 5 dedos por mano y 54 huesos |
+| **3. Modelo a Color PBR** | `sample_2026-11-26T094235.663.glb` | Microsoft TRELLIS.2 + manos Tripo | 282.775 tris | 5 dedos completos (manos trasplantadas de *Escultura Detallada* con tono PBR emparejado) | Modelo PBR a color con 5 dedos por mano y 54 huesos |
 
 ## Funcionalidades principales
 

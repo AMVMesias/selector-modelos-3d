@@ -61,16 +61,16 @@ const RIG_PROFILES = {
       clavicle: [0.11, 1.388, -0.025],
       shoulder: [0.199, 1.382, -0.046],
       elbow: [0.36, 1.191, -0.043],
-      wrist: [0.504, 1.037, -0.034],
-      palm: [0.558, 0.956, -0.018],
+      wrist: [0.508, 1.015, -0.031],
+      palm: [0.544, 0.979, -0.026],
     },
-    // Model 3 updated to 5 distinct fingers (thumb, index, middle, ring, pinky)
+    // Model 3 with sculpted 5-finger hands from Escultura Detallada
     fingersL: [
-      { key: 'thumb', base: [0.564, 1.016, -0.004], tip: [0.641, 1.035, 0.043], isThumb: true },
-      { key: 'index', base: [0.602, 0.946, -0.023], tip: [0.672, 0.919, -0.025] },
-      { key: 'middle', base: [0.594, 0.922, -0.023], tip: [0.648, 0.880, -0.023] },
-      { key: 'ring', base: [0.577, 0.913, -0.018], tip: [0.603, 0.855, -0.014] },
-      { key: 'pinky', base: [0.558, 0.914, -0.015], tip: [0.565, 0.858, -0.006] },
+      { key: 'thumb', base: [0.551, 1.027, -0.014], tip: [0.625, 1.042, 0.032], isThumb: true },
+      { key: 'index', base: [0.586, 0.965, -0.021], tip: [0.653, 0.941, 0.000] },
+      { key: 'middle', base: [0.579, 0.943, -0.021], tip: [0.640, 0.896, -0.003] },
+      { key: 'ring', base: [0.564, 0.932, -0.023], tip: [0.596, 0.874, -0.013] },
+      { key: 'pinky', base: [0.541, 0.930, -0.027], tip: [0.542, 0.872, -0.020] },
     ],
   },
 };
@@ -805,23 +805,23 @@ export function evaluateRigAnimation(entry, presetId, t, manualPose = DEFAULT_MA
 
     head.quaternion.setFromEuler(new THREE.Euler(0.03 * Math.sin(t * 2.1), -0.1, 0.08 * Math.sin(t * 2.6)));
 
-    // Right arm raised up & waving
+    // Right arm raised up & waving naturally without pinching cuff or over-splaying fingers
     setArmPose(rig, 'R', {
       raise: 0.72 + 0.05 * Math.sin(t * 2.6),
-      forward: 0.36,
-      twist: -0.25,
-      elbow: 1.32 + 0.14 * waveCycle,
-      foreTwist: -0.22,
-      wristFlex: -0.08,
-      wristWave: 0.34 * Math.sin(t * 5.2 - 0.45),
+      forward: 0.34,
+      twist: -0.18,
+      elbow: 1.28 + 0.14 * waveCycle,
+      foreTwist: -0.10,
+      wristFlex: -0.04,
+      wristWave: 0.28 * Math.sin(t * 5.2 - 0.45),
       wristRoll: 0,
-      spread: 0.85,
+      spread: 0.28,
       fingers: {
-        thumb: 0.08,
-        index: fingerFloat,
-        middle: fingerFloat * 1.1,
-        ring: fingerFloat * 1.25,
-        pinky: fingerFloat * 1.4,
+        thumb: 0.12,
+        index: fingerFloat * 0.8,
+        middle: fingerFloat * 0.95,
+        ring: fingerFloat * 1.1,
+        pinky: fingerFloat * 1.2,
       },
     });
 

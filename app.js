@@ -39,11 +39,11 @@ const MODELS = [
   {
     id: 'sample-pbr',
     title: 'Modelo Texturizado PBR',
-    subtitle: 'Microsoft TRELLIS.2 · Texturas WebP · 5 dedos',
+    subtitle: 'Microsoft TRELLIS.2 · Manos 5 dedos',
     filename: 'sample_2026-11-26T094235.663.glb',
-    url: './models/sample_2026-11-26T094235.663.glb',
+    url: './models/sample_2026-11-26T094235.663.glb?v=5',
     originalPath: 'C:\\Users\\mesia\\Downloads\\sample_2026-11-26T094235.663.glb',
-    sizeMB: 10.36,
+    sizeMB: 10.10,
     hasTextures: true,
   },
 ];
