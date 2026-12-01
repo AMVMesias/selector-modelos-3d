@@ -64,12 +64,13 @@ const RIG_PROFILES = {
       wrist: [0.504, 1.037, -0.034],
       palm: [0.558, 0.956, -0.018],
     },
-    // Model 3 has 4 distinct stylized fingers (thumb, index, middle, pinky)
+    // Model 3 updated to 5 distinct fingers (thumb, index, middle, ring, pinky)
     fingersL: [
-      { key: 'thumb', base: [0.564, 1.016, -0.004], tip: [0.642, 1.034, 0.042], isThumb: true },
-      { key: 'index', base: [0.596, 0.944, -0.023], tip: [0.668, 0.909, -0.024] },
-      { key: 'middle', base: [0.586, 0.922, -0.023], tip: [0.638, 0.873, -0.023] },
-      { key: 'pinky', base: [0.558, 0.916, -0.015], tip: [0.577, 0.862, -0.006] },
+      { key: 'thumb', base: [0.564, 1.016, -0.004], tip: [0.641, 1.035, 0.043], isThumb: true },
+      { key: 'index', base: [0.602, 0.946, -0.023], tip: [0.672, 0.919, -0.025] },
+      { key: 'middle', base: [0.594, 0.922, -0.023], tip: [0.648, 0.880, -0.023] },
+      { key: 'ring', base: [0.577, 0.913, -0.018], tip: [0.603, 0.855, -0.014] },
+      { key: 'pinky', base: [0.558, 0.914, -0.015], tip: [0.565, 0.858, -0.006] },
     ],
   },
 };

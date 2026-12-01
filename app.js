@@ -39,11 +39,11 @@ const MODELS = [
   {
     id: 'sample-pbr',
     title: 'Modelo Texturizado PBR',
-    subtitle: 'Trimesh · Texturas WebP · 4 dedos',
+    subtitle: 'Microsoft TRELLIS.2 · Texturas WebP · 5 dedos',
     filename: 'sample_2026-11-26T094235.663.glb',
     url: './models/sample_2026-11-26T094235.663.glb',
     originalPath: 'C:\\Users\\mesia\\Downloads\\sample_2026-11-26T094235.663.glb',
-    sizeMB: 10.31,
+    sizeMB: 10.36,
     hasTextures: true,
   },
 ];
@@ -634,9 +634,7 @@ function renderSidebar() {
     const chosenBadge = isChosen ? '<span class="pill pill-chosen">✓ Elegido</span>' : '';
     const rigChip = cached
       ? `${cached.stats.bones} huesos · ${cached.stats.fingersPerHand}d`
-      : model.id === 'sample-pbr'
-        ? '4 dedos/mano'
-        : '5 dedos/mano';
+      : '5 dedos/mano';
 
     btn.innerHTML = `
       <div class="card-top">
