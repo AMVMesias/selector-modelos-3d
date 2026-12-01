@@ -1,0 +1,472 @@
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[margin=2.54cm]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+% Paleta institucional ESPE (fiel al formato de portada proporcionado)
+\definecolor{espeGreen}{HTML}{1B5E3A}
+\definecolor{espeGreenDark}{HTML}{14452B}
+\definecolor{espeSage}{HTML}{7FA790}
+\definecolor{espeMint}{HTML}{EEF5F0}
+\definecolor{espeWave1}{HTML}{DCE8E0}
+\definecolor{espeWave2}{HTML}{C7DDD0}
+\definecolor{espeGold}{HTML}{9E5A1E}
+\definecolor{inkDark}{HTML}{18241C}
+\definecolor{mutedGray}{HTML}{4A5950}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=espeGreenDark,
+  urlcolor=espeGreenDark,
+  citecolor=inkDark,
+  pdftitle={Tarea 1 - 2P: Avance 1 - Avatar 3D Articulado - Guaman, Mariscal, Rea},
+  pdfauthor={Jordan Guaman, Mesias Mariscal, Denise Rea}
+}
+
+% Formato academico APA 7.a edicion
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{0}
+
+\titleformat{\section}
+  {\normalfont\fontsize{12}{14}\bfseries\centering}
+  {}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalfont\fontsize{12}{14}\bfseries\raggedright}
+  {}{0pt}{}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{12}{14}\bfseries\itshape\raggedright}
+  {}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{10pt}{2pt}
+
+% Encabezado APA 7
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{11}\selectfont\color{mutedGray}AVANCE AVATAR 3D ARTICULADO: RIGGING DE BRAZOS Y DEDOS}
+\fancyhead[R]{\fontsize{10}{12}\selectfont\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{15pt}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\captionsetup[table]{
+  labelsep=newline,
+  singlelinecheck=false,
+  justification=raggedright,
+  labelfont=bf,
+  textfont=it,
+  skip=4pt
+}
+\captionsetup[figure]{
+  labelsep=newline,
+  singlelinecheck=false,
+  justification=raggedright,
+  labelfont=bf,
+  textfont=it,
+  skip=5pt
+}
+
+\begin{document}
+
+% ============================================================================
+% PORTADA INSTITUCIONAL ESPE (ESTILO DEL FORMATO PROPORCIONADO)
+% ============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{tikzpicture}[remember picture, overlay]
+  % Franja superior verde institucional y filete dorado
+  \fill[espeGreenDark] (current page.north west) rectangle ([yshift=-0.52cm]current page.north east);
+  \fill[espeGold] ([yshift=-0.52cm]current page.north west) rectangle ([yshift=-0.64cm]current page.north east);
+
+  % Marco interior sutil
+  \draw[espeSage!85, line width=0.75pt]
+    ([xshift=1.15cm, yshift=-1.15cm]current page.north west)
+    rectangle ([xshift=-1.15cm, yshift=1.15cm]current page.south east);
+
+  % Ondas decorativas al pie de pagina
+  \fill[espeWave1]
+    (current page.south west)
+    -- ([yshift=3.2cm]current page.south west)
+    .. controls ([xshift=4.5cm, yshift=4.1cm]current page.south west)
+    and ([xshift=8.5cm, yshift=2.6cm]current page.south west)
+    .. ([xshift=12.5cm, yshift=3.45cm]current page.south west)
+    .. controls ([xshift=16.5cm, yshift=4.2cm]current page.south west)
+    and ([xshift=19.2cm, yshift=2.9cm]current page.south west)
+    .. ([yshift=3.15cm]current page.south east)
+    -- (current page.south east) -- cycle;
+
+  \fill[espeWave2]
+    (current page.south west)
+    -- ([yshift=1.4cm]current page.south west)
+    .. controls ([xshift=6.0cm, yshift=2.05cm]current page.south west)
+    and ([xshift=13.5cm, yshift=1.0cm]current page.south west)
+    .. ([yshift=1.7cm]current page.south east)
+    -- (current page.south east) -- cycle;
+
+  % Curva dorada y trazo discontinuo
+  \draw[espeGold, line width=1.15pt]
+    ([yshift=1.25cm]current page.south west)
+    .. controls ([xshift=6.2cm, yshift=2.15cm]current page.south west)
+    and ([xshift=13.4cm, yshift=0.85cm]current page.south west)
+    .. ([yshift=1.55cm]current page.south east);
+
+  \draw[espeGreenDark!85, line width=0.75pt, dashed]
+    ([yshift=1.05cm]current page.south west)
+    .. controls ([xshift=6.2cm, yshift=1.95cm]current page.south west)
+    and ([xshift=13.4cm, yshift=0.65cm]current page.south west)
+    .. ([yshift=1.35cm]current page.south east);
+\end{tikzpicture}
+
+\centering
+\vspace*{0.75cm}
+{\fontsize{13.5}{16}\selectfont\bfseries\color{espeGreenDark} UNIVERSIDAD DE LAS FUERZAS ARMADAS ESPE\par}
+\vspace{0.35cm}
+
+\includegraphics[width=3.15cm]{assets/escudo_espe.png}\par
+\vspace{0.35cm}
+
+{\fontsize{11.5}{14}\selectfont\bfseries\color{inkDark} DEPARTAMENTO DE CIENCIAS DE LA COMUNICACIÓN\par}
+\vspace{0.28cm}
+
+{\fontsize{10.5}{13}\selectfont\bfseries CARRERA\par}
+{\fontsize{11}{14}\selectfont INGENIERÍA EN SOFTWARE\par}
+\vspace{0.22cm}
+
+{\fontsize{10.5}{13}\selectfont\bfseries ASIGNATURA\par}
+{\fontsize{11}{14}\selectfont DESARROLLO DE SOFTWARE APLICADO AL DOMINIO DE INTERCULTURALIDAD\par}
+
+\vspace{0.55cm}
+
+% Tarjeta redondeada de titulo (identica al formato de portada)
+\begin{tikzpicture}
+  \node[
+    draw=espeGreenDark,
+    line width=0.9pt,
+    fill=espeMint,
+    rounded corners=8pt,
+    inner xsep=18pt,
+    inner ysep=13pt,
+    text width=0.84\textwidth,
+    align=center
+  ] {
+    {\fontsize{10.5}{13}\selectfont\bfseries\color{espeGold} TAREA 1 - 2P: AVANCE 1\par}
+    \vspace{0.18cm}
+    {\fontsize{13.5}{17.5}\selectfont\bfseries\color{espeGreenDark} SELECTOR DE MODELOS 3D, RIGGING ESQUELÉTICO DE BRAZOS Y DEDOS Y ANIMACIÓN PARA LENGUA DE SEÑAS\par}
+    \vspace{0.16cm}
+    {\fontsize{10}{13.5}\selectfont\color{mutedGray} Evaluación comparativa de mallas \texttt{.glb}, síntesis de esqueleto anatómico, control articular en tiempo real y exportación animada\par}
+  };
+\end{tikzpicture}\par
+
+\vspace{0.55cm}
+
+{\fontsize{10.5}{13}\selectfont\bfseries INTEGRANTES\par}
+\vspace{0.1cm}
+{\fontsize{11}{15.5}\selectfont
+Jordan Guamán \\
+Mesías Mariscal \\
+Denise Rea\par}
+
+\vspace{0.32cm}
+{\fontsize{10.5}{13}\selectfont\bfseries DOCENTE\par}
+\vspace{0.08cm}
+{\fontsize{11}{14}\selectfont ING. ENRIQUE CALVOPIÑA\par}
+
+\vspace{0.32cm}
+{\fontsize{10.5}{13}\selectfont\bfseries FECHA\par}
+\vspace{0.08cm}
+{\fontsize{11}{14}\selectfont 26 de noviembre de 2026\par}
+
+\vfill
+\end{titlepage}
+
+% ============================================================================
+% PAGINA 2: RESUMEN (APA 7)
+% ============================================================================
+\setcounter{page}{2}
+
+\doublespacing
+
+\section{Resumen}
+
+\noindent La representación tridimensional de la Lengua de Señas Ecuatoriana (LSEC) exige fidelidad anatómica en los brazos, las muñecas y los cinco dedos de cada mano. A partir de referencias visuales bidimensionales se generaron tres modelos humanos en formato \texttt{.glb} mediante \textbf{Microsoft TRELLIS.2} (ejecutado en Hugging Face Spaces) y \textbf{Tripo 3D}, los cuales fueron evaluados en una aplicación web interactiva desarrollada con Three.js y WebGL. El análisis geométrico permitió determinar que los dos modelos monocromáticos generados con Tripo 3D (\textit{Personaje Base} y \textit{Escultura Detallada}) conservan los cinco dedos separados por mano y constituyen las geometrías definitivas, quedando pendiente únicamente la aplicación de texturas y color PBR. En cambio, el modelo texturizado obtenido con Microsoft TRELLIS.2 presenta solo cuatro dedos estilizados, por lo que queda clasificado como prototipo a mejorar. Sobre las mallas evaluadas se construyó un esqueleto jerárquico real (\texttt{THREE.SkinnedMesh}) de 54 huesos para los modelos de cinco dedos y 46 huesos para el prototipo de cuatro dedos, con asignación de pesos aislada por dedo, animaciones gestuales, control articular manual y exportación directa a \texttt{.glb} animado. La siguiente fase del desarrollo comprende la integración del avatar definitivo en la aplicación móvil Android con Realidad Aumentada y la optimización de la traducción precisa de palabras en ambos sentidos de la comunicación LSEC.
+
+\vspace{0.15cm}
+\noindent\textit{Palabras clave:} avatar 3D, lengua de señas ecuatoriana, Tripo 3D, Microsoft TRELLIS.2, rigging esquelético, Three.js, glTF.
+
+\newpage
+
+% ============================================================================
+% CUERPO DEL INFORME
+% ============================================================================
+\section{Introducción}
+
+La comunicación efectiva entre personas sordas y oyentes requiere herramientas digitales capaces de preservar la naturaleza visual y espacial de la lengua de señas. En un sistema de comunicación bidireccional para la Lengua de Señas Ecuatoriana (LSEC) con Realidad Aumentada, el canal orientado de oyente a sordo depende de un avatar tridimensional que reproduzca posturas de brazos, giros de muñeca y configuraciones digitales con nitidez suficiente para evitar ambigüedades léxicas.
+
+Los modelos tridimensionales producidos mediante reconstrucción automatizada desde imágenes 2D suelen entregarse como mallas rígidas sin esqueleto, con diferencias de escala, ejes verticales desalineados y variaciones en la morfología de las manos. Evaluar estas geometrías en un entorno interactivo antes de incorporarlas a una aplicación móvil permite comparar su densidad poligonal, verificar la articulación de cada falange y validar la calidad de deformación en tiempo real.
+
+Sobre esa premisa, el desarrollo del avatar abarca la conversión de conceptos bidimensionales a mallas 3D mediante Microsoft TRELLIS.2 y Tripo 3D, la comparación técnica de tres modelos candidatos, la síntesis de un esqueleto anatómico para brazos y dedos, la implementación de animaciones gestuales con control manual y la definición de la ruta de integración en la plataforma móvil Android.
+
+\section{Generación 2D a 3D y Comparativa de Modelos}
+
+\subsection{Reconstrucción Tridimensional desde Referencias 2D}
+
+La generación inicial de los avatares partió de ilustraciones conceptuales de cuerpo completo procesadas con dos herramientas de reconstrucción 2D a 3D basadas en inteligencia artificial:
+
+\begin{itemize}[leftmargin=2.0cm, itemsep=2pt]
+  \item \textbf{Microsoft TRELLIS.2 (\texttt{TRELLIS.2-4B}) en Hugging Face Spaces:} permitió transformar la referencia bidimensional en una malla \texttt{.glb} con texturas PBR a color comprimidas en formato WebP. Aunque el acabado cromático y la vestimenta mantienen coherencia visual, la reconstrucción simplificó las manos a cuatro dedos estilizados.
+  \item \textbf{Tripo 3D:} generó dos mallas sólidas en tono blanco con distinto nivel de detalle geométrico (\textit{Personaje Base} y \textit{Escultura Detallada}). Pese a carecer inicialmente de color, ambas mallas preservaron la separación anatómica de los cinco dedos por mano, condición indispensable para la dactilología y las señas de la LSEC.
+\end{itemize}
+
+\subsection{Análisis Geométrico y Selección de Modelos}
+
+Los tres modelos obtenidos carecían de esqueleto y pistas de animación, presentándose como geometrías estáticas en postura A (\textit{A-pose}). Su evaluación estructural reveló diferencias relevantes de resolución, origen espacial y anatomía manual (Tabla~\ref{tab:modelos}).
+
+\begin{table}[H]
+\centering
+\caption{Caracterización técnica y dictamen de selección de los modelos 3D evaluados}
+\label{tab:modelos}
+\setstretch{1.15}
+\fontsize{9.0}{11.3}\selectfont
+\begin{tabularx}{\textwidth}{@{}L{2.8cm} L{1.7cm} L{1.2cm} L{1.9cm} L{2.2cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Modelo / Archivo} & \textbf{Motor 2D$\rightarrow$3D} & \textbf{Peso} & \textbf{Geometría} & \textbf{Manos / Acabado} & \textbf{Dictamen} \\
+\midrule
+\textbf{1. Personaje Base} \newline \texttt{man character 3d model.glb} &
+Tripo 3D & 0,69 MB & 29.982 tris \newline 14.980 vért. & \textbf{5 dedos} \newline Malla blanca & \textbf{Modelo final ligero:} apto para móviles; pendiente solo de color y textura. \\
+\addlinespace[4pt]
+\textbf{2. Escultura Detallada} \newline \texttt{4ee67c73-abd1-...b1fd.glb} &
+Tripo 3D & 4,18 MB & 182.606 tris \newline 91.283 vért. & \textbf{5 dedos} \newline Malla blanca & \textbf{Modelo final principal:} alta definición anatómica; pendiente solo de color y textura. \\
+\addlinespace[4pt]
+\textbf{3. Modelo a Color PBR} \newline \texttt{sample\_2026-11-...663.glb} &
+Microsoft TRELLIS.2 & 10,31 MB & 285.766 tris \newline 209.715 vért. & \textbf{4 dedos} \newline Textura WebP & \textbf{Modelo a mejorar:} referencia cromática con morfología manual incompleta para LSEC. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Tres hallazgos geométricos determinaron el tratamiento técnico de los modelos:
+
+\begin{enumerate}[leftmargin=2.0cm, itemsep=2pt]
+  \item \textbf{Completitud de los cinco dedos:} la proyección radial de los vértices de la palma confirmó cinco dedos diferenciados (pulgar, índice, medio, anular y meñique) en los dos modelos blancos de Tripo 3D, consolidándolos como geometrías finales para el proyecto. El modelo a color de TRELLIS.2, al contar únicamente con cuatro dedos, queda como modelo a mejorar y referencia de acabado superficial.
+  \item \textbf{Normalización espacial:} los modelos de Tripo 3D se apoyan sobre $Y = 0$, mientras que el modelo de TRELLIS.2 se centra en el origen (pies en $Y = -0{,}501$). Una rutina de normalización escala todas las mallas a $1{,}85$\,m de altura y alinea su base sobre el plano del suelo ($Y = 0$) para permitir comparaciones directas (Figura~\ref{fig:comparativa}).
+  \item \textbf{Iluminación PBR para texturas WebP:} el uso de mapas combinados de rugosidad y metalicidad (\texttt{EXT\_texture\_webp}) exige iluminación ambiental basada en entorno (\texttt{RoomEnvironment} y \texttt{PMREMGenerator}) para preservar el contraste real de los materiales.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\caption{Comparación simultánea de los tres modelos 3D normalizados: modelos finales blancos de cinco dedos (izquierda y centro) y prototipo a color de cuatro dedos a mejorar (derecha)}
+\label{fig:comparativa}
+\includegraphics[width=0.84\textwidth]{assets/fig1_comparativa_3_modelos.png}
+\end{figure}
+
+\section{Arquitectura de la Aplicación Web de Inspección 3D}
+
+La inspección y prueba articular de los modelos se soporta en una aplicación web autónoma construida con HTML5, CSS3, módulos ES de JavaScript y Three.js (\texttt{0.174.0}) distribuido de forma local para operar sin dependencia de servicios externos ni procesos de compilación.
+
+El motor gráfico integra renderizado WebGL con mapeo tonal \textit{ACES Filmic}, iluminación de estudio de tres puntos, sombras suaves (\texttt{PCFSoftShadowMap}) y entorno PBR. La interfaz dispone de vista individual y comparativa simultánea, atajos de teclado, persistencia de la selección en \texttt{localStorage}, captura de pantalla en PNG y carga dinámica de archivos \texttt{.glb} mediante arrastre. El sistema de cámara ajusta automáticamente la distancia focal al volumen visible y ofrece encuadres predefinidos (\textit{3/4}, \textit{Frontal}, \textit{Manos}, \textit{Perfil} y \textit{Espalda}), complementados con cuatro modos de sombreado (\textit{Original}, \textit{Arcilla}, \textit{Malla} y \textit{Normales}).
+
+\section{Rigging Esquelético de Brazos y Dedos}
+
+Para dotar de movilidad a las mallas rígidas sin depender de herramientas externas de animación, cada modelo cargado se convierte dinámicamente en una malla con piel (\texttt{THREE.SkinnedMesh}) vinculada a un esqueleto jerárquico (\texttt{THREE.Skeleton}). La normalización de escala y posición se hornea previamente sobre los vértices de la geometría, de modo que la malla y los huesos comparten exactamente el mismo sistema métrico con matriz de enlace identidad.
+
+\subsection{Jerarquía Anatómica del Esqueleto}
+
+La cadena ósea cubre el tronco, la cabeza, las extremidades superiores y las tres falanges de cada dedo, calibrada a partir de las coordenadas reales de cada geometría (Tabla~\ref{tab:esqueleto}).
+
+\begin{table}[H]
+\centering
+\caption{Distribución jerárquica de huesos por región anatómica y modelo}
+\label{tab:esqueleto}
+\setstretch{1.15}
+\fontsize{9.5}{12}\selectfont
+\begin{tabularx}{\textwidth}{@{}L{3.2cm} L{5.0cm} L{2.3cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Región anatómica} & \textbf{Cadena de huesos (\texttt{THREE.Bone})} & \textbf{Cantidad} & \textbf{Función articular} \\
+\midrule
+Tronco y cabeza & \texttt{Hips} $\rightarrow$ \texttt{Spine} $\rightarrow$ \texttt{Chest} $\rightarrow$ \texttt{Neck} $\rightarrow$ \texttt{Head} $\rightarrow$ \texttt{HeadTop} & 6 huesos & Estabilidad en pies, respiración y giro de cabeza. \\
+\addlinespace[3pt]
+Brazos (Izq. y Der.) & \texttt{Clavicle} $\rightarrow$ \texttt{UpperArm} $\rightarrow$ \texttt{Forearm} $\rightarrow$ \texttt{Hand} & 8 huesos (4 por lado) & Elevación, avance frontal, flexión de codos, pronosupinación y giro de muñeca. \\
+\addlinespace[3pt]
+Dedos (modelos finales de 5 dedos) & Pulgar, Índice, Medio, Anular y Meñique (\texttt{1} $\rightarrow$ \texttt{2} $\rightarrow$ \texttt{3} $\rightarrow$ \texttt{Tip}) & 40 huesos (20 por mano) & Flexión independiente de 3 falanges y apertura lateral en abanico. \\
+\addlinespace[3pt]
+Dedos (modelo a mejorar de 4 dedos) & Pulgar, Índice, Medio y Meñique (\texttt{1} $\rightarrow$ \texttt{2} $\rightarrow$ \texttt{3} $\rightarrow$ \texttt{Tip}) & 32 huesos (16 por mano) & Articulación adaptada a la mano de 4 dedos. \\
+\midrule
+\textbf{Total por avatar} & \multicolumn{3}{l}{\textbf{54 huesos} (modelos finales de 5 dedos) \quad/\quad \textbf{46 huesos} (modelo a mejorar de 4 dedos)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Asignación de Pesos con Aislamiento por Dedo}
+
+En mallas de alta densidad (hasta 209.715 vértices), una asignación de pesos puramente radial suele acoplar dedos contiguos y deformar las comisuras al cerrar un dedo junto a otro extendido. Para evitarlo, el algoritmo de \textit{skinning} divide la malla en zonas anatómicas con transiciones suaves (\textit{smoothstep}): las extremidades inferiores permanecen fijas a \texttt{Hips}, el tórax y los hombros interpolan entre \texttt{Chest}, \texttt{Clavicle} y \texttt{UpperArm}, y todo vértice distal a la muñeca se asocia exclusivamente al \textbf{único segmento de dedo más cercano}.
+
+Los pesos de ese vértice se reparten únicamente entre \texttt{Hand} y las tres falanges del dedo correspondiente (\texttt{Proximal}, \texttt{Intermedia} y \texttt{Distal}), eliminando el arrastre cruzado. Cada eje de flexión se calcula analíticamente mediante producto vectorial normalizado ($\vec{a} = (\vec{d}_{\text{hueso}} \times \vec{n}_{\text{palma}}) / \|\vec{d}_{\text{hueso}} \times \vec{n}_{\text{palma}}\|$), asegurando que los ángulos positivos flexionen cada falange hacia la palma con simetría entre ambas manos. Una capa visual de rayos X (\texttt{SkeletonHelper} y marcadores por región) permite auditar en tiempo real la alineación interna de los huesos durante el movimiento (Figura~\ref{fig:esqueleto}).
+
+\begin{figure}[htbp]
+\centering
+\caption{Visualización interna del esqueleto de 46 huesos durante la animación \textit{Señas / Hablar} sobre el prototipo a color}
+\label{fig:esqueleto}
+\includegraphics[width=0.84\textwidth]{assets/fig2_esqueleto_senas.png}
+\end{figure}
+
+\section{Animaciones Gestuales, Control Manual y Exportación}
+
+El motor de animación opera de manera procedural con reproducción continua, pausa y control de velocidad ($0{,}25\times$ a $2{,}0\times$), aplicable tanto a un modelo individual como a los tres de manera sincronizada (Tabla~\ref{tab:animaciones}).
+
+\begin{table}[H]
+\centering
+\caption{Modos de animación y control articular implementados}
+\label{tab:animaciones}
+\setstretch{1.15}
+\fontsize{9.5}{12}\selectfont
+\begin{tabularx}{\textwidth}{@{}L{3.5cm} L{2.1cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Modo / Animación} & \textbf{Ciclo} & \textbf{Comportamiento articular} \\
+\midrule
+\textbf{Saludo (Hola)} & 3,2 s & Elevación del brazo derecho, flexión de codo, apertura de dedos y oscilación de muñeca con el brazo izquierdo en reposo. \\
+\addlinespace[3pt]
+\textbf{Contar dedos} & 6,4 s & Posicionamiento frontal de la mano y despliegue secuencial de cada dedo desde el puño cerrado. \\
+\addlinespace[3pt]
+\textbf{Señas / Hablar} & 5,2 s & Gesticulación bilateral con rotaciones de antebrazo, flexiones de muñeca, apertura/pinza manual y movimiento de cabeza. \\
+\addlinespace[3pt]
+\textbf{Onda de dedos} & 4,4 s & Rutina diagnóstica bilateral con desplazamiento progresivo de flexión del pulgar al meñique. \\
+\addlinespace[3pt]
+\textbf{Pose base (A)} & Estática & Restablecimiento de rotaciones a la postura neutra original. \\
+\addlinespace[3pt]
+\textbf{Control manual} & Interactivo & Diez deslizadores en tiempo real para brazos, codos, muñecas, puño global y flexión individual por dedo. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El encuadre cercano \textit{Manos} permite verificar la flexión individual de las falanges hacia la palma. En el prototipo a color de TRELLIS.2, el acercamiento confirma un doblado limpio sin deformaciones cruzadas, pero deja patente la ausencia del quinto dedo (Figura~\ref{fig:manos}). Por su parte, la prueba de control manual sobre \textit{Escultura Detallada} valida la independencia articular de los cinco dedos —como la extensión aislada del índice frente al cierre simultáneo de los otros cuatro dedos— sobre la geometría blanca seleccionada como modelo final (Figura~\ref{fig:manual}).
+
+\begin{figure}[htbp]
+\centering
+\caption{Acercamiento a la mano durante la animación \textit{Contar dedos}, evidenciando la flexión limpia de las falanges y la limitación de cuatro dedos del prototipo a color}
+\label{fig:manos}
+\includegraphics[width=0.84\textwidth]{assets/fig3_manos_contar.png}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\caption{Control manual de brazos y cinco dedos sobre el modelo final blanco \textit{Escultura Detallada} (54 huesos)}
+\label{fig:manual}
+\includegraphics[width=0.84\textwidth]{assets/fig4_control_manual_5dedos.png}
+\end{figure}
+
+Adicionalmente, el sistema integra exportación binaria mediante \texttt{GLTFExporter}, horneando las rotaciones en cuaterniones de cada hueso a 30 cuadros por segundo (\texttt{QuaternionKeyframeTrack}). El archivo \texttt{.glb} resultante incluye los nodos esqueléticos, los pesos de piel y los clips de animación listos para su uso en motores gráficos externos como Blender, Unity o Filament/ARCore.
+
+\section{Validación Técnica}
+
+Las pruebas de renderizado y articulación en navegador confirmaron estabilidad completa durante la carga simultánea de los tres modelos (incluida la malla de 285.766 triángulos con texturas WebP), sin errores de ejecución JavaScript ni fallos de WebGL. La deformación en hombros, codos, muñecas y falanges operó sin rasgaduras ni pegado entre dedos adyacentes tanto en la configuración de cuatro dedos como en los modelos finales de cinco dedos, manteniendo tiempos de cálculo imperceptibles al cambiar de postura o animación.
+
+\section{Planificación del Siguiente Avance}
+
+Con la geometría de cinco dedos y el esqueleto de 54 huesos validados, la siguiente fase del proyecto se orienta a dos objetivos principales sobre la aplicación móvil Android de Lengua de Señas Ecuatoriana: la \textbf{integración del avatar 3D definitivo en Realidad Aumentada} y la \textbf{precisión en la traducción de palabras}.
+
+\subsection{Integración del Modelo 3D en la Aplicación Móvil}
+
+En la versión móvil actual, la proyección en Realidad Aumentada se limita a una mano geométrica procedural. La evolución hacia el avatar humanoide completo contempla tres tareas técnicas:
+
+\begin{enumerate}[leftmargin=2.0cm, itemsep=2pt]
+  \item \textbf{Texturizado y color PBR definitivo:} aplicar materiales de vestimenta y tono de piel sobre los modelos finales blancos (\textit{Escultura Detallada} como versión principal y \textit{Personaje Base} como alternativa ligera), preservando intactos los cinco dedos y el esqueleto de 54 huesos.
+  \item \textbf{Integración en el motor AR móvil:} importar el archivo \texttt{.glb} optimizado ($< 15$\,MB) dentro de la escena ARCore/Sceneview de Android, reemplazando la mano preliminar por el personaje completo anclado sobre planos reales.
+  \item \textbf{Máquina de estados de animación:} coordinar transiciones fluidas entre reposo, transición y ejecución de señas (\textit{Idle} $\rightarrow$ \textit{Transition} $\rightarrow$ \textit{Sign execution}) controlando hombros, codos, muñecas y las tres falanges de cada dedo.
+\end{enumerate}
+
+\subsection{Traducción Precisa de Palabras y Expresiones LSEC}
+
+El segundo eje de trabajo aborda la exactitud lingüística y gestual en ambos sentidos de la comunicación:
+
+\begin{enumerate}[leftmargin=2.0cm, itemsep=2pt]
+  \item \textbf{Canal Oyente $\rightarrow$ Sordo (Texto/Voz a Señas):} depurar el mapeo de español a glosas LSEC y las reglas gramaticales visuales para normalizar sinónimos y conjugaciones verbales, vinculando cada palabra traducida con su secuencia articular y habilitando deletreo dactilológico automático con los cinco dedos para términos fuera de vocabulario.
+  \item \textbf{Canal Sordo $\rightarrow$ Oyente (Señas a Palabras):} ampliar el conjunto de muestras de entrenamiento mediante los 21 puntos de mano de MediaPipe, reentrenar el clasificador neuronal móvil y calibrar los umbrales de votación temporal para reducir falsos positivos y estabilizar la transcripción palabra por palabra.
+  \item \textbf{Rasgos no manuales y pruebas en dispositivo:} incorporar expresiones faciales básicas (cejas, mirada y gestos de afirmación o negación) y validar la comprensión de palabras traducidas en dispositivos Android físicos.
+\end{enumerate}
+
+La proyección de entregables y su estado actual permiten trazar la transición directa desde el prototipo de rigging hacia la aplicación móvil operativa (Tabla~\ref{tab:hojaruta}).
+
+\begin{table}[htbp]
+\centering
+\caption{Estado de avance y planificación de tareas para la siguiente fase}
+\label{tab:hojaruta}
+\setstretch{1.15}
+\fontsize{9.2}{11.5}\selectfont
+\begin{tabularx}{\textwidth}{@{}L{2.9cm} L{2.2cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Componente} & \textbf{Estado} & \textbf{Alcance técnico} \\
+\midrule
+Generación 2D$\rightarrow$3D y rigging web & \textbf{Completado} & Reconstrucción con TRELLIS.2 y Tripo 3D, selección de modelos blancos de 5 dedos, esqueleto de 54 huesos, animaciones y exportación \texttt{.glb}. \\
+\addlinespace[3pt]
+Color y texturizado PBR & \textbf{Siguiente avance} & Aplicación de color y texturas PBR sobre los modelos finales blancos conservando los cinco dedos y el rig. \\
+\addlinespace[3pt]
+Integración en app móvil Android & \textbf{Siguiente avance} & Carga del avatar \texttt{.glb} completo en la escena ARCore/Sceneview con anclaje sobre planos y máquina de estados. \\
+\addlinespace[3pt]
+Traducción precisa de palabras & \textbf{Siguiente avance} & Ajuste del traductor español $\leftrightarrow$ glosas LSEC, secuencias por palabra, dactilología y reentrenamiento del clasificador neuronal. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusiones}
+
+La combinación de reconstrucción 2D a 3D mediante Microsoft TRELLIS.2 y Tripo 3D con una herramienta interactiva de inspección y rigging permitió evaluar objetivamente tres modelos humanos candidatos antes de su despliegue móvil. El análisis anatómico demostró que los modelos blancos de Tripo 3D (\textit{Personaje Base} y \textit{Escultura Detallada}) constituyen la base geométrica definitiva al disponer de los cinco dedos completos indispensables para la LSEC —requiriendo únicamente color y texturas PBR—, mientras que el modelo a color de TRELLIS.2 debe mejorarse debido a su limitación de cuatro dedos por mano.
+
+La síntesis de un esqueleto real de 54 huesos con aislamiento de pesos por dedo, sumada a las animaciones gestuales, el control manual y la exportación estándar a \texttt{.glb}, establece una base técnica sólida para el siguiente avance: integrar el avatar definitivo en la aplicación móvil Android y asegurar una traducción precisa de palabras en Lengua de Señas Ecuatoriana.
+
+\newpage
+
+\section{Referencias}
+
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\hangindent=1.27cm
+\hangafter=1
+
+Asamblea Nacional del Ecuador. (2012). \textit{Ley Orgánica de Discapacidades} (Suplemento del Registro Oficial N.\textsuperscript{o} 796, 25 de septiembre de 2012).
+
+\hangindent=1.27cm
+\hangafter=1
+Khronos Group. (2021). \textit{glTF 2.0 Specification: Runtime 3D Asset Delivery (Skins, Joints and Animations)}. \url{https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html}
+
+\hangindent=1.27cm
+\hangafter=1
+Microsoft Research. (2025). \textit{TRELLIS.2-4B: Structured 3D Latents for Scalable and Versatile 2D-to-3D Generation}. Hugging Face. \url{https://huggingface.co/microsoft/TRELLIS.2-4B}
+
+\hangindent=1.27cm
+\hangafter=1
+Tripo AI. (2025). \textit{Tripo 3D: AI-Powered 2D-to-3D Mesh Generation Platform}. \url{https://www.tripo3d.ai/}
+
+\hangindent=1.27cm
+\hangafter=1
+Three.js Authors. (2025). \textit{Three.js Documentation: SkinnedMesh, Skeleton, GLTFLoader and GLTFExporter (r174)}. \url{https://threejs.org/docs/}
+
+\hangindent=1.27cm
+\hangafter=1
+World Wide Web Consortium. (2023). \textit{Web Content Accessibility Guidelines (WCAG) 2.2}. \url{https://www.w3.org/TR/WCAG22/}
+
+\endgroup
+
+\end{document}

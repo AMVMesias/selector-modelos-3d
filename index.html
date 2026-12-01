@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selector de Modelos 3D · Esqueleto y Animación</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/build/three.module.js",
+          "three/addons/": "./vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Barra lateral de selección + esqueleto y animación -->
+      <aside class="sidebar" aria-label="Selector de modelos 3D">
+        <header class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" />
+              <path d="M12 22V12" />
+              <path d="M21 7l-9 5-9-5" />
+            </svg>
+          </div>
+          <div>
+            <h1>Selector de Modelos 3D</h1>
+            <p class="subtitle">Esqueleto de brazos y dedos · Comparativa</p>
+          </div>
+        </header>
+
+        <!-- Cambio de modo: Individual vs Comparar -->
+        <div class="view-mode-switch" role="tablist" aria-label="Modo de visualización">
+          <button
+            type="button"
+            id="modeSingleBtn"
+            class="mode-btn active"
+            role="tab"
+            aria-selected="true"
+          >
+            Vista individual
+          </button>
+          <button
+            type="button"
+            id="modeCompareBtn"
+            class="mode-btn"
+            role="tab"
+            aria-selected="false"
+          >
+            Comparar los 3
+          </button>
+        </div>
+
+        <!-- Lista de modelos -->
+        <section class="section">
+          <div class="section-header">
+            <span>Modelos disponibles</span>
+            <span class="kbd-hint">Teclas 1 · 2 · 3</span>
+          </div>
+          <div id="modelList" class="model-list" role="listbox" aria-label="Lista de modelos"></div>
+        </section>
+
+        <!-- Pestañas del panel inferior: Animación/Esqueleto vs Detalles/Elección -->
+        <div class="sub-tabs" role="tablist" aria-label="Paneles de herramientas">
+          <button type="button" id="tabAnimBtn" class="sub-tab active" role="tab" aria-selected="true">
+            Esqueleto y Animación
+          </button>
+          <button type="button" id="tabDetailsBtn" class="sub-tab" role="tab" aria-selected="false">
+            Detalles y Elección
+          </button>
+        </div>
+
+        <!-- Panel 1: Esqueleto y Animaciones -->
+        <section id="animPanel" class="section panel-box" aria-label="Controles de esqueleto y animación">
+          <div class="section-header">
+            <span>Animaciones (Brazos y Dedos)</span>
+            <span id="boneCountBadge" class="pill pill-pbr">— huesos</span>
+          </div>
+
+          <div id="animPresetGrid" class="anim-grid"></div>
+
+          <div class="playback-bar">
+            <button type="button" id="playPauseBtn" class="btn-secondary btn-compact">
+              ⏸ Pausar
+            </button>
+            <button type="button" id="toggleSkeletonSideBtn" class="btn-secondary btn-compact">
+              🦴 Ver esqueleto
+            </button>
+            <label class="speed-control" title="Velocidad de animación">
+              <span id="speedLabel">1.0×</span>
+              <input id="speedRange" type="range" min="0.25" max="2.0" step="0.05" value="1.0" />
+            </label>
+          </div>
+
+          <!-- Sliders de control manual de brazos y dedos -->
+          <div id="manualControls" class="manual-controls hidden">
+            <div class="manual-group-title">Articulaciones de brazos</div>
+            <div class="slider-row">
+              <label for="slArmRaise">Elevar brazos</label>
+              <input id="slArmRaise" type="range" min="-0.65" max="1.25" step="0.02" value="0.25" />
+            </div>
+            <div class="slider-row">
+              <label for="slArmForward">Brazos al frente</label>
+              <input id="slArmForward" type="range" min="-0.3" max="1.35" step="0.02" value="0.65" />
+            </div>
+            <div class="slider-row">
+              <label for="slElbowBend">Flexión de codos</label>
+              <input id="slElbowBend" type="range" min="0" max="1.85" step="0.02" value="0.95" />
+            </div>
+            <div class="slider-row">
+              <label for="slWristRoll">Giro de muñecas</label>
+              <input id="slWristRoll" type="range" min="-1.1" max="1.1" step="0.02" value="0.2" />
+            </div>
+
+            <div class="manual-group-title">Flexión de dedos</div>
+            <div class="slider-row">
+              <label for="slFist"><strong>Puño (todos)</strong></label>
+              <input id="slFist" type="range" min="0" max="1.1" step="0.02" value="0" />
+            </div>
+            <div class="slider-row">
+              <label for="slThumb">Pulgar</label>
+              <input id="slThumb" type="range" min="0" max="1.1" step="0.02" value="0" />
+            </div>
+            <div class="slider-row">
+              <label for="slIndex">Índice</label>
+              <input id="slIndex" type="range" min="0" max="1.1" step="0.02" value="0" />
+            </div>
+            <div class="slider-row">
+              <label for="slMiddle">Medio</label>
+              <input id="slMiddle" type="range" min="0" max="1.1" step="0.02" value="0" />
+            </div>
+            <div class="slider-row" id="rowRingSlider">
+              <label for="slRing">Anular</label>
+              <input id="slRing" type="range" min="0" max="1.1" step="0.02" value="0" />
+            </div>
+            <div class="slider-row">
+              <label for="slPinky">Meñique</label>
+              <input id="slPinky" type="range" min="0" max="1.1" step="0.02" value="0" />
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="button" id="chooseBtnQuick" class="btn-primary">
+              <span aria-hidden="true">✓</span>
+              <span id="chooseBtnQuickLabel">Elegir este modelo</span>
+            </button>
+            <button
+              type="button"
+              id="exportRiggedBtn"
+              class="btn-secondary"
+              title="Exportar este modelo con esqueleto y animación en formato .glb"
+            >
+              Exportar .glb
+            </button>
+          </div>
+        </section>
+
+        <!-- Panel 2: Detalles técnicos y elección -->
+        <section id="detailsPanel" class="section panel-box hidden" aria-live="polite">
+          <div class="section-header">
+            <span>Detalles del modelo activo</span>
+            <span id="activeBadge" class="pill pill-neutral">Cargando…</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat">
+              <span class="stat-label">Triángulos</span>
+              <strong id="statTriangles">—</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Vértices</span>
+              <strong id="statVertices">—</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Tamaño</span>
+              <strong id="statSize">—</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Rig / Texturas</span>
+              <strong id="statTextures">—</strong>
+            </div>
+          </div>
+
+          <div class="path-box">
+            <span class="path-label">Archivo original</span>
+            <code id="statOriginalPath" class="path-code" title="">—</code>
+          </div>
+
+          <div class="action-row">
+            <button type="button" id="chooseBtn" class="btn-primary">
+              <span class="btn-icon" aria-hidden="true">✓</span>
+              <span id="chooseBtnLabel">Elegir este modelo</span>
+            </button>
+            <button
+              type="button"
+              id="copyPathBtn"
+              class="btn-secondary"
+              title="Copiar ruta original del archivo"
+            >
+              Copiar ruta
+            </button>
+          </div>
+
+          <div id="chosenBanner" class="chosen-banner hidden">
+            <div class="chosen-banner-top">
+              <span class="dot-emerald"></span>
+              <span>Modelo elegido actualmente:</span>
+            </div>
+            <strong id="chosenModelTitle">—</strong>
+            <div class="chosen-banner-actions">
+              <button type="button" id="focusChosenBtn" class="link-btn">Ver elegido</button>
+              <a id="downloadChosenLink" class="link-btn" download>Descargar original</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Zona de arrastrar y soltar opcional -->
+        <footer class="sidebar-footer">
+          <label class="drop-trigger" for="fileInput">
+            <input id="fileInput" type="file" accept=".glb,.gltf" hidden />
+            <span>+ Agregar otro archivo .glb (o arrástralo aquí)</span>
+          </label>
+        </footer>
+      </aside>
+
+      <!-- Escenario 3D -->
+      <main class="stage" id="stageContainer">
+        <canvas id="viewport" aria-label="Visor 3D interactivo"></canvas>
+
+        <!-- Barra superior flotante: vistas de cámara + material + indicador comparar -->
+        <div class="hud-top">
+          <div class="hud-top-bars">
+            <div class="hud-group" role="group" aria-label="Ángulos de cámara">
+              <button type="button" class="hud-btn active" data-camera="threeQuarter">3/4</button>
+              <button type="button" class="hud-btn" data-camera="front">Frontal</button>
+              <button type="button" class="hud-btn" data-camera="hands" title="Acercamiento a manos y dedos">Manos</button>
+              <button type="button" class="hud-btn" data-camera="side">Perfil</button>
+              <button type="button" class="hud-btn" data-camera="back">Espalda</button>
+            </div>
+
+            <div class="hud-group" role="group" aria-label="Modo de material">
+              <button type="button" class="hud-btn active" data-shading="original">Original</button>
+              <button type="button" class="hud-btn" data-shading="clay">Arcilla</button>
+              <button type="button" class="hud-btn" data-shading="wireframe">Malla</button>
+              <button type="button" class="hud-btn" data-shading="normals">Normales</button>
+            </div>
+          </div>
+
+          <div id="compareHint" class="compare-hint hidden">
+            Haz clic sobre cualquier modelo en escena para inspeccionarlo o elegirlo
+          </div>
+        </div>
+
+        <!-- Barra inferior flotante: controles rápidos -->
+        <div class="hud-bottom">
+          <div class="hud-group">
+            <button type="button" id="toggleSkeletonBtn" class="hud-btn" title="Mostrar huesos y articulaciones (B)">
+              Esqueleto
+            </button>
+            <button type="button" id="toggleRotateBtn" class="hud-btn" title="Auto-rotar cámara (R)">
+              Auto-rotar
+            </button>
+            <button type="button" id="toggleGridBtn" class="hud-btn active" title="Mostrar cuadrícula (G)">
+              Cuadrícula
+            </button>
+            <select id="lightingSelect" class="hud-select" aria-label="Ambiente de iluminación">
+              <option value="studio">Luz: Estudio</option>
+              <option value="warm">Luz: Cálida</option>
+              <option value="cool">Luz: Fría</option>
+              <option value="contrast">Luz: Contraste</option>
+            </select>
+            <label class="exposure-control" title="Exposición">
+              <span>Exp</span>
+              <input id="exposureRange" type="range" min="0.5" max="2.2" step="0.05" value="1.05" />
+            </label>
+            <button type="button" id="screenshotBtn" class="hud-btn" title="Guardar captura PNG (S)">
+              PNG
+            </button>
+          </div>
+        </div>
+
+        <!-- Etiqueta flotante de controles -->
+        <div class="orbit-hint">
+          Arrastrar: rotar · Rueda: zoom · Espacio: pausar · B: ver esqueleto
+        </div>
+
+        <!-- Overlay de carga -->
+        <div id="loaderOverlay" class="loader-overlay hidden" role="status" aria-live="polite">
+          <div class="loader-card">
+            <div class="spinner"></div>
+            <p id="loaderText">Cargando modelo y generando esqueleto…</p>
+            <div class="progress-track">
+              <div id="loaderBar" class="progress-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlay de arrastrar archivo -->
+        <div id="dropOverlay" class="drop-overlay hidden">
+          <div class="drop-overlay-box">Suelta tu archivo <strong>.glb</strong> para cargarlo y riggearlo</div>
+        </div>
+
+        <!-- Toast de confirmación -->
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
